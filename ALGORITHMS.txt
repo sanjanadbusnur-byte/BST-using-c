@@ -1,0 +1,32 @@
+BINARY SEARCH TREE ALGORITHMS
+
+1. INSERTION
+1. Start.
+2. Create a new node.
+3. If root is NULL, make it the root.
+4. If value is smaller, move left.
+5. If value is greater, move right.
+6. Insert at the empty position.
+7. Stop.
+
+2. SEARCHING
+1. Start from root.
+2. Compare key with current node.
+3. If equal, element is found.
+4. If smaller, search left subtree.
+5. If greater, search right subtree.
+6. If NULL, element is not found.
+7. Stop.
+
+3. DELETION
+1. Search for the node.
+2. If leaf node, delete directly.
+3. If one child, replace with child.
+4. If two children, find inorder successor.
+5. Replace node and delete successor.
+6. Stop.
+
+4. TREE TRAVERSALS
+Inorder: Left, Root, Right.
+Preorder: Root, Left, Right.
+Postorder: Left, Right, Root.
