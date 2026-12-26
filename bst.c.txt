@@ -1,0 +1,128 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct node {
+    int data;
+    struct node *left, *right;
+};
+struct node *create(int x) {
+    struct node *n = malloc(sizeof(struct node));
+    n->data = x;
+    n->left = n->right = NULL;
+    return n;
+}
+struct node *insert(struct node *root, int x) {
+    if (root == NULL)
+        return create(x);
+    if (x < root->data)
+        root->left = insert(root->left, x);
+    else if (x > root->data)
+        root->right = insert(root->right, x);
+   return root;
+}
+struct node *search(struct node *root, int x) {
+    if (root == NULL || root->data == x)
+        return root;
+    if (x < root->data)
+        return search(root->left, x);
+    return search(root->right, x);
+}
+struct node *minValue(struct node *root) {
+    while (root->left != NULL)
+        root = root->left;
+    return root;
+}
+struct node *deleteNode(struct node *root, int x) {
+    if (root == NULL)
+        return NULL;
+    if (x < root->data)
+        root->left = deleteNode(root->left, x);
+    else if (x > root->data)
+        root->right = deleteNode(root->right, x);
+    else {
+        if (root->left == NULL) {
+            struct node *temp = root->right;
+            free(root);
+            return temp;
+        }
+        else if (root->right == NULL) {
+            struct node *temp = root->left;
+            free(root);
+            return temp;
+        }
+        struct node *temp = minValue(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
+    }
+    return root;
+}
+void inorder(struct node *root) {
+    if (root) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+void preorder(struct node *root) {
+    if (root) {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+void postorder(struct node *root) {
+    if (root) {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+int main() {
+    struct node *root = NULL;
+    int ch, x;
+    while (1) {
+        printf("\n1.Insert 2.Search 3.Delete");
+        printf("\n4.Inorder 5.Preorder 6.Postorder 7.Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &ch);
+        switch (ch) {
+        case 1:
+            printf("Enter value: ");
+            scanf("%d", &x);
+            root = insert(root, x);
+            break;
+        case 2:
+            printf("Enter value: ");
+            scanf("%d", &x);
+            if (search(root, x))
+                printf("Element found");
+            else
+                printf("Element not found");
+            break;
+        case 3:
+            printf("Enter value: ");
+            scanf("%d", &x);
+            if (search(root, x)) {
+                root = deleteNode(root, x);
+                printf("Node deleted");
+            } else
+                printf("Element not found");
+            break;
+        case 4:
+            printf("Inorder: ");
+            inorder(root);
+            break;
+        case 5:
+            printf("Preorder: ");
+            preorder(root);
+            break;
+        case 6:
+            printf("Postorder: ");
+            postorder(root);
+            break;
+        case 7:
+            return 0;
+        default:
+            printf("Invalid choice");
+        }
+    }
+}
